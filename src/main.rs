@@ -1,66 +1,15 @@
-// define the CPU
-struct CPU {
-    /// this is normally refered as *program_conuter* but to make it obiovous we are calling it *position_in_mem*
-    position_in_mem: usize,
-    /// this repersent 4kb i.e *4096 bytes* of RAM which is 0x1000 in hexadecimal
-    memory: [u8; 0x1000],
-    registers: [u8; 16],
-}
+mod cpu;
 
-impl CPU {
-    /// just a function to read te opcode
-    fn current_opcode(&self) -> u16 {
-        let p = self.position_in_mem;
-        let p1 = self.memory[p] as u16;
-        let p2 = self.memory[p + 1] as u16;
-
-        (p1 << 8) | p2
-    }
-
-    /// this is what will run the main loop.
-    fn run(&mut self) {
-        loop {
-            // fetch
-            let opcode = self.current_opcode();
-            // advance
-            self.position_in_mem += 2; // becuase we are so storing it in two slots
-
-            // decode
-            let c = ((opcode & 0xF000) >> 12) as u8;
-            let x = ((opcode & 0x0F00) >> 8) as u8;
-            let y = ((opcode & 0x00F0) >> 4) as u8;
-            let d = ((opcode & 0x000F) >> 0) as u8;
-
-            // execute
-            match (c, x, y, d) {
-                (0, 0, 0, 0) => {
-                    return;
-                }
-                (0x8, _, _, 0x4) => self.adder(x, y),
-                _ => todo!("implment the rest of the functions here too"),
-            }
-        }
-    }
-
-    /// the added fuction here x and y are the register position
-    fn adder(&mut self, x: u8, y: u8) {
-        let arg1 = self.registers[x as usize];
-        let arg2 = self.registers[y as usize];
-
-        let (val, overflow) = arg1.overflowing_add(arg2);
-
-        self.registers[x as usize] = val;
-        // In chip-8 0xf register is the flag or the status flag for overflow
-
-        self.registers[0xF] = overflow as u8; // 1 if true 0 if false
-    }
-}
+use cpu::CPU;
 
 fn main() {
     let mut cpu = CPU {
         registers: [0; 16],
         memory: [0; 4096],
         position_in_mem: 0,
+        // its has 16 position i.e the function go 16 level deep
+        stack: [0; 16],
+        stack_pointer: 0,
     };
     cpu.registers[0] = 5;
     cpu.registers[1] = 10;
