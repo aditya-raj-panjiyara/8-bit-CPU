@@ -35,9 +35,24 @@ impl CPU {
                 (0, 0, 0xE, 0) => {
                     todo!("clear the screen")
                 }
-                (0x1, _, _, _) => self.position_in_mem = nnn as usize,
                 (0, 0, 0xE, 0xE) => self.ret(),
+                (0x1, _, _, _) => self.position_in_mem = nnn as usize,
                 (0x2, _, _, _) => self.call(nnn),
+                (0x3, _, _, _) => {
+                    if self.registers[x as usize] == nn {
+                        self.position_in_mem += 2
+                    }
+                }
+                (0x4, _, _, _) => {
+                    if self.registers[x as usize] != nn {
+                        self.position_in_mem += 2
+                    }
+                }
+                (0x5, _, _, 0x0) => {
+                    if self.registers[x as usize] == self.registers[y as usize] {
+                        self.position_in_mem += 2
+                    }
+                }
                 (0x6, _, _, _) => self.registers[x as usize] = nn,
                 (0x7, _, _, _) => {
                     self.registers[x as usize] = self.registers[x as usize].wrapping_add(nn);
@@ -51,6 +66,11 @@ impl CPU {
                 (0x8, _, _, 0x6) => self.right_shift(x, y),
                 (0x8, _, _, 0x7) => self.subtractor_yx(x, y),
                 (0x8, _, _, 0xE) => self.left_shift(x, y),
+                (0x9, _, _, 0x0) => {
+                    if self.registers[x as usize] != self.registers[y as usize] {
+                        self.position_in_mem += 2;
+                    }
+                }
                 (0xA, _, _, _) => self.i = nnn,
                 (0xB, _, _, _) => self.position_in_mem = (nnn + self.registers[0] as u16) as usize,
                 (0xC, _, _, _) => self.random(x, nn),
