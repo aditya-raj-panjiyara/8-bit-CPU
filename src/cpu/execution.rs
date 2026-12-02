@@ -31,9 +31,21 @@ impl CPU {
                 (0, 0, 0, 0) => {
                     return;
                 }
+                (0, 0, 0xE, 0) => {
+                    todo!("clear the screen")
+                }
+                (0x1, _, _, _) => self.position_in_mem = nnn as usize,
                 (0, 0, 0xE, 0xE) => self.ret(),
                 (0x2, _, _, _) => self.call(nnn),
+                (0x8, _, _, 0x0) => self.equ(x, y),
+                (0x8, _, _, 0x1) => self.bitwise_or(x, y),
+                (0x8, _, _, 0x2) => self.bitwise_and(x, y),
+                (0x8, _, _, 0x3) => self.bitwise_xor(x, y),
                 (0x8, _, _, 0x4) => self.adder(x, y),
+                (0x8, _, _, 0x5) => self.subtractor(x, y),
+                (0x8, _, _, 0x6) => self.right_shift(x, y),
+                (0x8, _, _, 0x7) => self.subtractor_yx(x, y),
+                (0x8, _, _, 0xE) => self.left_shift(x, y),
                 _ => todo!("implment the rest of the functions here too"),
             }
         }
