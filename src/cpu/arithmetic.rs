@@ -79,3 +79,36 @@ impl CPU {
         self.registers[0xF] = bit; // 1 if true 0 if false
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::super::CPU;
+
+    #[test]
+    fn shift_left() {
+        let mut cpu = CPU::new();
+        cpu.registers[1] = 0b1000_0001;
+        cpu.left_shift(1, 0);
+        assert_eq!(cpu.registers[1], 0b0000_0010);
+        assert_eq!(cpu.registers[0xF], 1);
+    }
+
+    #[test]
+    fn shift_right() {
+        let mut cpu = CPU::new();
+        cpu.registers[1] = 0b1000_0000;
+        cpu.right_shift(1, 0);
+        assert_eq!(cpu.registers[1], 0b0100_0000);
+        assert_eq!(cpu.registers[0xF], 0);
+    }
+
+    #[test]
+    fn sub_borrow() {
+        let mut cpu = CPU::new();
+        cpu.registers[0] = 3;
+        cpu.registers[1] = 10;
+        cpu.subtractor(0, 1);
+        assert_eq!(cpu.registers[0], 249);
+        assert_eq!(cpu.registers[0xF], 0);
+    }
+}
