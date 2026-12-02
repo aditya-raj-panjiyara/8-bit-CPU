@@ -74,7 +74,7 @@ impl CPU {
         let val = self.registers[x as usize];
 
         let bit = (val >> 7) & 0x1;
-        self.registers[x as usize] = val >> 1;
+        self.registers[x as usize] = val << 1;
         // In chip-8 0xf register is the flag or the status flag for overflow
         self.registers[0xF] = bit; // 1 if true 0 if false
     }
