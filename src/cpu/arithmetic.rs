@@ -17,4 +17,15 @@ impl CPU {
     pub(super) fn equ(&mut self, x: u8, y: u8) {
         self.registers[x as usize] = self.registers[y as usize];
     }
+
+    pub(super) fn bitwise_or(&mut self, x: u8, y: u8) {
+        self.registers[x as usize] |= self.registers[y as usize];
+    }
+
+    pub(super) fn bitwise_and(&mut self, x: u8, y: u8) {
+        self.registers[x as usize] &= self.registers[y as usize];
+    }
+    pub(super) fn bitwise_xor(&mut self, x: u8, y: u8) {
+        self.registers[x as usize] ^= self.registers[y as usize];
+    }
 }
