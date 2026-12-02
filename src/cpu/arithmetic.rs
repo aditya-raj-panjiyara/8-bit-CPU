@@ -46,4 +46,22 @@ impl CPU {
 
         self.registers[0xF] = (!borrow) as u8; // 1 if true 0 if false
     }
+    /// 8XY6
+    pub(super) fn right_shift(&mut self, x: u8, _y: u8) {
+        let val = self.registers[x as usize];
+
+        let bit = val & 0x1;
+        self.registers[x as usize] = val >> 1;
+        // In chip-8 0xf register is the flag or the status flag for overflow
+        self.registers[0xF] = bit; // 1 if true 0 if false
+    }
+
+    pub(super) fn left_shift(&mut self, x: u8, _y: u8) {
+        let val = self.registers[x as usize];
+
+        let bit = (val >> 7) & 0x1;
+        self.registers[x as usize] = val >> 1;
+        // In chip-8 0xf register is the flag or the status flag for overflow
+        self.registers[0xF] = bit; // 1 if true 0 if false
+    }
 }
