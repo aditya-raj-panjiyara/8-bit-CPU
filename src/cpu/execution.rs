@@ -32,7 +32,7 @@ impl CPU {
                     return;
                 }
                 (0, 0, 0xE, 0xE) => self.ret(),
-                (0x2, 0, 0, 0) => self.call(nnn),
+                (0x2, _, _, _) => self.call(nnn),
                 (0x8, _, _, 0x4) => self.adder(x, y),
                 _ => todo!("implment the rest of the functions here too"),
             }
