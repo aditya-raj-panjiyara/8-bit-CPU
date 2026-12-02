@@ -38,6 +38,10 @@ impl CPU {
                 (0x1, _, _, _) => self.position_in_mem = nnn as usize,
                 (0, 0, 0xE, 0xE) => self.ret(),
                 (0x2, _, _, _) => self.call(nnn),
+                (0x6, _, _, _) => self.registers[x as usize] = nn,
+                (0x7, _, _, _) => {
+                    self.registers[x as usize] = self.registers[x as usize].wrapping_add(nn);
+                }
                 (0x8, _, _, 0x0) => self.equ(x, y),
                 (0x8, _, _, 0x1) => self.bitwise_or(x, y),
                 (0x8, _, _, 0x2) => self.bitwise_and(x, y),
