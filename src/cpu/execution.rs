@@ -25,6 +25,7 @@ impl CPU {
             let d = ((opcode & 0x000F) >> 0) as u8;
 
             let nnn = opcode & 0x0FFF;
+            let nn = (opcode & 0x00FF) as u8;
 
             // execute
             match (c, x, y, d) {
@@ -46,6 +47,9 @@ impl CPU {
                 (0x8, _, _, 0x6) => self.right_shift(x, y),
                 (0x8, _, _, 0x7) => self.subtractor_yx(x, y),
                 (0x8, _, _, 0xE) => self.left_shift(x, y),
+                (0xA, _, _, _) => self.i = nnn,
+                (0xB, _, _, _) => self.position_in_mem = (nnn + self.registers[0] as u16) as usize,
+                (0xC, _, _, _) => self.random(x, nn),
                 _ => todo!("implment the rest of the functions here too"),
             }
         }
