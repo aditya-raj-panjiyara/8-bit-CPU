@@ -35,7 +35,7 @@ impl CPU {
     }
 
     /// 8XY5
-    pub(super) fn subtarctor(&mut self, x: u8, y: u8) {
+    pub(super) fn subtractor(&mut self, x: u8, y: u8) {
         let arg1 = self.registers[x as usize];
         let arg2 = self.registers[y as usize];
 
