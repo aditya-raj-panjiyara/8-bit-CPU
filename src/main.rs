@@ -4,6 +4,25 @@ use minifb::{Key, Scale, Window, WindowOptions};
 const WIDTH: usize = 64;
 const HEIGHT: usize = 32;
 
+const KEYMAP: [Key; 16] = [
+    Key::X,    // 0
+    Key::Key1, // 1
+    Key::Key2, // 2
+    Key::Key3, // 3
+    Key::Q,    // 4
+    Key::W,    // 5
+    Key::E,    // 6
+    Key::A,    // 7
+    Key::S,    // 8
+    Key::D,    // 9
+    Key::Z,    // A
+    Key::C,    // B
+    Key::Key4, // C
+    Key::R,    // D
+    Key::F,    // E
+    Key::V,    // F
+];
+
 fn main() {
     let rom_path = std::env::args()
         .nth(1)
@@ -31,10 +50,17 @@ fn main() {
     let mut buffer = [0u32; WIDTH * HEIGHT];
 
     while window.is_open() && !window.is_key_down(Key::Escape) {
+        // Update 16-key CHIP-8 keypad state from keyboard
+        for (i, &key) in KEYMAP.iter().enumerate() {
+            cpu.keys[i] = window.is_key_down(key);
+        }
+
         // Run ~10 CPU instructions per frame (~600 Hz)
         for _ in 0..10 {
             cpu.step();
         }
+
+        cpu.tick_timers();
 
         // Copy bool pixels -> u32 colors (white = on, black = off)
         for (i, &pixel_on) in cpu.display.iter().enumerate() {
