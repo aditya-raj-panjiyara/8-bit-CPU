@@ -1,23 +1,38 @@
 mod cpu;
-
 use cpu::CPU;
+use minifb::{Key, Scale, Window, WindowOptions};
+const WIDTH: usize = 64;
+const HEIGHT: usize = 32;
 
 fn main() {
     let mut cpu = CPU::new();
-    cpu.registers[0] = 5;
-    cpu.registers[1] = 10;
-    cpu.registers[2] = 10;
-    cpu.registers[3] = 10;
+    let mut window = Window::new(
+        "CHIP-8-Emulator",
+        WIDTH,
+        HEIGHT,
+        WindowOptions {
+            scale: Scale::X16,
+            ..WindowOptions::default()
+        },
+    )
+    .expect("failed to create window");
 
-    let mem = &mut cpu.memory;
-    mem[0] = 0x80;
-    mem[1] = 0x14; // opcode 0x8014: add reg1 to reg0
-    mem[2] = 0x80;
-    mem[3] = 0x24; // opcode 0x8024: add reg2 to reg0
-    mem[4] = 0x80;
-    mem[5] = 0x34; // opcode 0x8034: add reg3 to reg0
+    // Lock the loop to ~60 frames per second
+    window.set_target_fps(60);
 
-    cpu.run();
-    println!("{}", cpu.registers[0]);
-    assert_eq!(cpu.registers[0], 35);
+    let mut buffer = [0u32; WIDTH * HEIGHT];
+
+    while window.is_open() && !window.is_key_down(Key::Escape) {
+        // Run ~10 CPU instructions per frame (~600 Hz)
+        for _ in 0..10 {
+            cpu.step();
+        }
+
+        // Copy bool pixels -> u32 colors (white = on, black = off)
+        for (i, &pixel_on) in cpu.display.iter().enumerate() {
+            buffer[i] = if pixel_on { 0x00FF_FFFF } else { 0x0000_0000 };
+        }
+
+        window.update_with_buffer(&buffer, WIDTH, HEIGHT).unwrap();
+    }
 }

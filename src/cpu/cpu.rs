@@ -9,6 +9,7 @@ pub struct CPU {
     pub i: u16,
     pub stack: [u16; 16],
     pub stack_pointer: usize,
+    pub display: [bool; 64 * 32],
 }
 
 impl CPU {
@@ -21,6 +22,7 @@ impl CPU {
             stack: [0; 16],
             i: 0,
             stack_pointer: 0,
+            display: [false; 64 * 32],
         }
     }
 }
