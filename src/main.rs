@@ -5,7 +5,15 @@ const WIDTH: usize = 64;
 const HEIGHT: usize = 32;
 
 fn main() {
+    let rom_path = std::env::args()
+        .nth(1)
+        .unwrap_or_else(|| "rom/IBM Logo.ch8".to_string());
+    let rom = std::fs::read(&rom_path)
+        .unwrap_or_else(|e| panic!("failed to read ROM '{}': {}", rom_path, e));
+
     let mut cpu = CPU::new();
+    cpu.load_rom(&rom);
+
     let mut window = Window::new(
         "CHIP-8-Emulator",
         WIDTH,
