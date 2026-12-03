@@ -93,3 +93,41 @@ impl CPU {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::CPU;
+
+    #[test]
+    fn timers_set_read_and_tick() {
+        let mut cpu = CPU::new();
+        cpu.load_rom(&[
+            0x60, 0x05, // V0 = 5
+            0xF0, 0x15, // delay_timer = V0
+            0xF0, 0x18, // sound_timer = V0
+            0xF1, 0x07, // V1 = delay_timer
+        ]);
+
+        cpu.step();
+        cpu.step();
+        cpu.step();
+        assert_eq!(cpu.delay_timer, 5);
+        assert_eq!(cpu.sound_timer, 5);
+
+        cpu.tick_timers();
+        cpu.step();
+        assert_eq!(cpu.registers[1], 4);
+        assert_eq!(cpu.sound_timer, 4);
+    }
+
+    #[test]
+    fn stars_rom_runs_without_panicking() {
+        let rom = std::fs::read("rom/Stars.ch8").expect("missing rom/Stars.ch8");
+        let mut cpu = CPU::new();
+        cpu.load_rom(&rom);
+        for _ in 0..1000 {
+            cpu.step();
+        }
+        assert!(cpu.display.iter().any(|&p| p));
+    }
+}
