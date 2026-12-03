@@ -50,9 +50,9 @@ cargo run
 If you see a window open with the IBM logo then its is working fine.
 
 ## Testing
-I have made a testing suite for some function it is not complete for every method but all the fuctionality is checked and made according to the spec for the listed opcodes For that, I am using the ROM created by toni sagrista which you can find [here](https://github.com/corax89/chip8-test-rom) provided by [corax89](https://github.com/corax89).
+I have made a testing suite for some function it is not complete for every method but all the fuctionality is checked and made according to the spec for the listed opcodes For that, I am using the ROM provided by [corax89](https://github.com/corax89) which you can find [here](https://github.com/corax89/chip8-test-rom) .
 
 ## Refrences
 - Rust in action by Tim McNamara
-- [Blog by toni sagrista](https://tonisagrista.com/blog/2021/chip8-spec/#instruction-set)
+- [Blog by Toni Sagrista](https://tonisagrista.com/blog/2021/chip8-spec/#instruction-set)
 - [Mastering CHIP‐8](https://github.com/mattmikolay/chip-8/wiki/Mastering-CHIP%e2%80%908#drawing-sprites-to-the-screen)
