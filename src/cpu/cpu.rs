@@ -35,9 +35,12 @@ pub struct CPU {
 
 impl CPU {
     pub(crate) fn new() -> Self {
+        let mut memory = [0; 4096];
+        memory[FONT_START..FONT_START + FONT_SET.len()].copy_from_slice(&FONT_SET);
+
         CPU {
             registers: [0; 16], // 16 gernal purpose register
-            memory: [0; 4096],
+            memory,
             position_in_mem: 0x200, // PC the program couter
             // its has 16 position i.e the function go 16 level deep
             stack: [0; 16],
