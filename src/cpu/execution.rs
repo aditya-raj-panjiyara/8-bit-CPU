@@ -73,7 +73,8 @@ impl CPU {
             (0xA, _, _, _) => self.i = nnn,
             (0xB, _, _, _) => self.position_in_mem = (nnn + self.registers[0] as u16) as usize,
             (0xC, _, _, _) => self.random(x, nn),
-            _ => todo!("implment the rest of the functions here too"),
+            (0xD, _, _, _) => self.draw(x, y, d),
+            _ => todo!("implment the rest of the functions here too {opcode}"),
         }
     }
 }

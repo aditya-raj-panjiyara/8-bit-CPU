@@ -25,4 +25,11 @@ impl CPU {
             display: [false; 64 * 32],
         }
     }
+
+    pub fn load_rom(&mut self, rom: &[u8]) {
+        let start = 0x200;
+        let end = start + rom.len();
+        assert!(end <= self.memory.len(), "ROM is too large for 4KB memory");
+        self.memory[start..end].copy_from_slice(rom);
+    }
 }
