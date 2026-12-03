@@ -62,4 +62,14 @@ impl CPU {
         assert!(end <= self.memory.len(), "ROM is too large for 4KB memory");
         self.memory[start..end].copy_from_slice(rom);
     }
+
+    /// Decrement delay and sound timers at 60 Hz.
+    pub fn tick_timers(&mut self) {
+        if self.delay_timer > 0 {
+            self.delay_timer -= 1;
+        }
+        if self.sound_timer > 0 {
+            self.sound_timer -= 1;
+        }
+    }
 }

@@ -71,12 +71,24 @@ impl CPU {
                 }
             }
             (0xA, _, _, _) => self.i = nnn,
-            (0xB, _, _, _) => self.position_in_mem = (nnn + self.registers[0] as u16) as usize,
+            (0xB, _, _, _) => {
+                self.position_in_mem = ((nnn + self.registers[0] as u16) & 0x0FFF) as usize
+            }
             (0xC, _, _, _) => self.random(x, nn),
             (0xD, _, _, _) => self.draw(x, y, d),
+            (0xE, _, 0x9, 0xE) => self.skip_if_key_pressed(x),
+            (0xE, _, 0xA, 0x1) => self.skip_if_key_not_pressed(x),
+            (0xF, _, 0x0, 0x7) => self.registers[x as usize] = self.delay_timer,
+            (0xF, _, 0x0, 0xA) => self.wait_for_key(x),
+            (0xF, _, 0x1, 0x5) => self.delay_timer = self.registers[x as usize],
+            (0xF, _, 0x1, 0x8) => self.sound_timer = self.registers[x as usize],
             (0xF, _, 0x1, 0xE) => {
                 self.i = self.i.wrapping_add(self.registers[x as usize] as u16);
             }
+            (0xF, _, 0x2, 0x9) => self.font_addr(x),
+            (0xF, _, 0x3, 0x3) => self.bcd(x),
+            (0xF, _, 0x5, 0x5) => self.store_registers(x),
+            (0xF, _, 0x6, 0x5) => self.load_registers(x),
             _ => todo!("unimplemented opcode: {:#06X}", opcode),
         }
     }
