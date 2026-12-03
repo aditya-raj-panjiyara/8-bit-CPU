@@ -1,5 +1,5 @@
 # A CHIP-8 emulator written in rust.
-This is an CHIP-8 emulator in RUST made as an educational project created to just as a experiment to dive into systems programing. This is started as a project with the book **Rust in action** by Tim McNamara started with understanting of the 4 opcode and  of how the instruction are just number then took it expanded into all 35 opcode with the help of the [blog by toni sagrista](https://tonisagrista.com/blog/2021/chip8-spec/#instruction-set) and [Mastering CHIP‐8](https://github.com/mattmikolay/chip-8/wiki/Mastering-CHIP%e2%80%908#drawing-sprites-to-the-screen).
+This is an CHIP-8 emulator in RusT made as an educational project created just as an experiment to dive into systems programming. This is started as a project with the book **Rust in action** by Tim McNamara started with understanting of the 4 opcode and  of how the instruction are just number then took it expanded into all 35 opcode with the help of the [blog by toni sagrista](https://tonisagrista.com/blog/2021/chip8-spec/#instruction-set) and [Mastering CHIP‐8](https://github.com/mattmikolay/chip-8/wiki/Mastering-CHIP%e2%80%908#drawing-sprites-to-the-screen).
 
 ## Op code supported
 | Opcode | What it does |
@@ -47,10 +47,10 @@ If you want to run it you just need rust installed on your machine with cargo.
 cargo run 
 ```
 
-if you see a window open with the IBM logo then its is working fine.
+If you see a window open with the IBM logo then its is working fine.
 
-## testing
-I have made a testing suite for some fuction it is not complete for every methods but all the fuctionality is checked and made on the spec for the listed opcodes I have of for that I am using the ROM created by toni sagrista which you can find [here](https://github.com/corax89/chip8-test-rom) provided by [corax89](https://github.com/corax89).
+## Testing
+I have made a testing suite for some function it is not complete for every method but all the fuctionality is checked and made according to the spec for the listed opcodes For that, I am using the ROM created by toni sagrista which you can find [here](https://github.com/corax89/chip8-test-rom) provided by [corax89](https://github.com/corax89).
 
 ## Refrences
 - Rust in action by Tim McNamara
