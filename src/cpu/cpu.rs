@@ -31,6 +31,9 @@ pub struct CPU {
     pub stack: [u16; 16],
     pub stack_pointer: usize,
     pub display: [bool; 64 * 32],
+    pub delay_timer: u8,
+    pub sound_timer: u8,
+    pub keys: [bool; 16],
 }
 
 impl CPU {
@@ -47,6 +50,9 @@ impl CPU {
             i: 0,
             stack_pointer: 0,
             display: [false; 64 * 32],
+            delay_timer: 0,
+            sound_timer: 0,
+            keys: [false; 16],
         }
     }
 
