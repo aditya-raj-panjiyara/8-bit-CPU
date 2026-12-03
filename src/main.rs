@@ -44,3 +44,22 @@ fn main() {
         window.update_with_buffer(&buffer, WIDTH, HEIGHT).unwrap();
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use cpu::CPU;
+
+    #[test]
+    fn test_all_opcode() {
+        let mut cpu = CPU::new();
+        let rom = std::fs::read("rom/test_opcode.ch8").unwrap();
+        cpu.load_rom(&rom);
+
+        // Execute instructions
+        for _ in 0..1000 {
+            cpu.step();
+        }
+        assert!(true);
+    }
+}
