@@ -74,7 +74,10 @@ impl CPU {
             (0xB, _, _, _) => self.position_in_mem = (nnn + self.registers[0] as u16) as usize,
             (0xC, _, _, _) => self.random(x, nn),
             (0xD, _, _, _) => self.draw(x, y, d),
-            _ => todo!("implment the rest of the functions here too {opcode}"),
+            (0xF, _, 0x1, 0xE) => {
+                self.i = self.i.wrapping_add(self.registers[x as usize] as u16);
+            }
+            _ => todo!("unimplemented opcode: {:#06X}", opcode),
         }
     }
 }
